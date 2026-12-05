@@ -9,7 +9,8 @@
 // Two checks:
 //   1. Version note   — every package's actual `@wc-bindable/core` range (or
 //                       "no dependency") must be reflected in the README's
-//                       "Honest note on versions" paragraph.
+//                       "Honest note on versions" paragraph: the range,
+//                       then the package's name in the same sentence.
 //   2. Declaration    — every package that depends on `@wc-bindable/core` must
 //      conformance      declare `protocol: "wc-bindable"` and `version: 1` in
 //      (lite)           its source. This is declaration-LEVEL conformance only,
@@ -47,6 +48,10 @@ const CORE_DEP = "@wc-bindable/core";
 const problems = [];
 const skipped = [];
 const ok = [];
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -123,11 +128,17 @@ for (const name of PACKAGES) {
   // --- Check 1: version note reflects reality ---
   if (note) {
     if (core.present && core.range) {
-      // The package's CURRENT range token must appear in the note. A silent
-      // bump (e.g. ^0.7.0 -> ^0.9.0) drops the new token and fails here.
-      if (!note.includes(core.range)) {
+      // The package's CURRENT range must appear in the note, followed by the
+      // package's name in the same sentence ("the same range, `^0.14.0`
+      // (`ai-agent`, …)"). A silent bump (e.g. ^0.7.0 -> ^0.9.0) fails here.
+      // Finding the token anywhere in the note is not enough: the note also
+      // quotes pusher-channel's development range, which can equal the new
+      // runtime range, and a stale note would still pass. `[^.]*` stops at the
+      // next range too (its dots), so a range only reaches the names it lists.
+      const listed = new RegExp(`${escapeRegExp(core.range)}[^.]*\\b${escapeRegExp(name)}\\b`);
+      if (!listed.test(note)) {
         problems.push(
-          `${name}: declares ${CORE_DEP} ${core.range}, but the README version note does not mention "${core.range}".`,
+          `${name}: declares ${CORE_DEP} ${core.range}, but the README version note does not list "${name}" after "${core.range}".`,
         );
       } else {
         ok.push(`${name}: ${CORE_DEP} ${core.range} reflected in README`);

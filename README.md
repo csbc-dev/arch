@@ -2,7 +2,7 @@
 
 > **Upstream tracked**: [wc-bindable-protocol](https://github.com/wc-bindable-protocol/wc-bindable-protocol) (protocol `version: 1`). This document's prose was last reconciled against the spec on **2026-05-18**.
 >
-> **Honest note on versions.** Every reference implementation that depends on `@wc-bindable/core` now declares the same range, `^0.10.0` (`ai-agent`, `ami-voice`, `auth0`, `feature-flags`, `s3-uploader`, `stripe`); `lambda` and `webauthn` do not depend on it at all, and `pusher-channel` does not depend on it at runtime: it is only a development dependency there (`^0.14.0`), used to test the declaration. Until 2026-10 the declared ranges spanned three generations (`^0.4.0`, `^0.7.0`, `^0.8.0`); the convergence closes P0-5 in [ROADMAP.md](./ROADMAP.md). It reaches npm with each package's next release, so a version already published there may still declare an older range.
+> **Honest note on versions.** Every reference implementation that depends on `@wc-bindable/core` now declares the same range, `^0.14.0` (`ai-agent`, `ami-voice`, `auth0`, `feature-flags`, `s3-uploader`, `stripe`); `lambda` and `webauthn` do not depend on it at all, and `pusher-channel` does not depend on it at runtime: it is only a development dependency there (also `^0.14.0`), used to test the declaration. Until 2026-10 the declared ranges spanned three generations (`^0.4.0`, `^0.7.0`, `^0.8.0`); converging on `^0.10.0` closed P0-5 in [ROADMAP.md](./ROADMAP.md), and in 2026-12 the packages moved together to `^0.14.0` for the security fixes in 0.13. Releases from 0.10 on share one wire format, so a client and a server on different ones still interoperate. The packages stay off the `1.0.0` release candidates until 1.0.0 is final. The range reaches npm with each package's next release, so a version already published there may still declare an older range.
 
 ## Overview
 
@@ -517,7 +517,7 @@ A zero-dependency protocol design relying solely on Web standards, adapters that
 
 ### Reference implementations
 
-The claims in this document are backed by published, runnable reference packages — exhibited here as evidence. This is a *demonstration* of the architecture, not an invitation to depend on a single-author package set (see [Virtually Eliminated OSS Dependency Risk](#virtually-eliminated-oss-dependency-risk)). Repositories live under the `github.com/csbc-dev` organization; versions are early (0.x), and every package that depends on `@wc-bindable/core` declares `^0.10.0` (see the version note at the top of this document).
+The claims in this document are backed by published, runnable reference packages — exhibited here as evidence. This is a *demonstration* of the architecture, not an invitation to depend on a single-author package set (see [Virtually Eliminated OSS Dependency Risk](#virtually-eliminated-oss-dependency-risk)). Repositories live under the `github.com/csbc-dev` organization; versions are early (0.x), and every package that depends on `@wc-bindable/core` declares `^0.14.0` (see the version note at the top of this document).
 
 | Package | Case | Role of the Shell |
 |---------|------|-------------------|
