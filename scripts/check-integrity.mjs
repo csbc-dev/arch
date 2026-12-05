@@ -3,7 +3,7 @@
 //
 // Purpose (ROADMAP P2): keep arch/README.md from silently drifting away from
 // the reference implementations again. The README is the canonical document;
-// the eight sibling packages are the ground truth. This script reads the
+// the nine sibling packages are the ground truth. This script reads the
 // ground truth and fails if the README no longer reflects it.
 //
 // Two checks:
@@ -36,6 +36,7 @@ const PACKAGES = [
   "auth0",
   "feature-flags",
   "lambda",
+  "pusher-channel",
   "s3-uploader",
   "stripe",
   "webauthn",

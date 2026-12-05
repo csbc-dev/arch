@@ -2,7 +2,7 @@
 
 > **Upstream tracked**: [wc-bindable-protocol](https://github.com/wc-bindable-protocol/wc-bindable-protocol) (protocol `version: 1`). This document's prose was last reconciled against the spec on **2026-05-18**.
 >
-> **Honest note on versions.** Every reference implementation that depends on `@wc-bindable/core` now declares the same range, `^0.10.0` (`ai-agent`, `ami-voice`, `auth0`, `feature-flags`, `s3-uploader`, `stripe`); `lambda` and `webauthn` do not depend on it at all. Until 2026-10 the declared ranges spanned three generations (`^0.4.0`, `^0.7.0`, `^0.8.0`); the convergence closes P0-5 in [ROADMAP.md](./ROADMAP.md). It reaches npm with each package's next release, so a version already published there may still declare an older range.
+> **Honest note on versions.** Every reference implementation that depends on `@wc-bindable/core` now declares the same range, `^0.10.0` (`ai-agent`, `ami-voice`, `auth0`, `feature-flags`, `s3-uploader`, `stripe`); `lambda` and `webauthn` do not depend on it at all, and `pusher-channel` does not depend on it at runtime: it is only a development dependency there (`^0.14.0`), used to test the declaration. Until 2026-10 the declared ranges spanned three generations (`^0.4.0`, `^0.7.0`, `^0.8.0`); the convergence closes P0-5 in [ROADMAP.md](./ROADMAP.md). It reaches npm with each package's next release, so a version already published there may still declare an older range.
 
 ## Overview
 
@@ -478,7 +478,7 @@ Because the protocol *kernel* is extremely small — `@wc-bindable/core` is ~560
 
 This claim should be scoped honestly, though. Cases B and C additionally depend on `@wc-bindable/remote`, which is **not** in the same size class — its `dist` is ~2,000 lines (~2,500 with the bundled WebSocket transports), `RemoteCoreProxy.js` alone ~1,100. The remote layer is still small enough to fork and maintain, but it is several times larger than the kernel (roughly 3.5×), so "small enough to read in an afternoon" applies in full only to the kernel and a framework adapter — not to a Case B/C deployment as a whole.
 
-**Known limitation: a single-author origin.** Honesty requires stating the other side of "small enough to fork": today the protocol, the CSBC concept, this document, and all eight reference packages originate from a single author. The fork-and-maintain argument is what makes that *survivable* rather than disqualifying — there is no large community to lose because there is none to begin with — but the network-effect safety of a mainstream framework is genuinely absent here. This is acceptable under the positioning of this work as a **reference-architecture demonstration** rather than a bid for broad third-party adoption; a team considering it for production should weigh the single-maintainer reality explicitly, exactly as it would any small but load-bearing dependency.
+**Known limitation: a single-author origin.** Honesty requires stating the other side of "small enough to fork": today the protocol, the CSBC concept, this document, and all nine reference packages originate from a single author. The fork-and-maintain argument is what makes that *survivable* rather than disqualifying — there is no large community to lose because there is none to begin with — but the network-effect safety of a mainstream framework is genuinely absent here. This is acceptable under the positioning of this work as a **reference-architecture demonstration** rather than a bid for broad third-party adoption; a team considering it for production should weigh the single-maintainer reality explicitly, exactly as it would any small but load-bearing dependency.
 
 Teams do not need to wait for the ecosystem to reach critical mass (an abundance of protocol-compatible components) for the migration motivation to be compelling for their own service. The smallness of the protocol itself dramatically lowers the barrier to adoption.
 
@@ -522,6 +522,7 @@ The claims in this document are backed by published, runnable reference packages
 | Package | Case | Role of the Shell |
 |---------|------|-------------------|
 | [`@csbc-dev/auth0`](https://www.npmjs.com/package/@csbc-dev/auth0) | A | Thin wrapper around a browser-anchored Core (a remote variant also exists) |
+| [`@csbc-dev/pusher-channel`](https://www.npmjs.com/package/@csbc-dev/pusher-channel) | A | Thin wrapper around a DOM-free Core kept in the browser for the session cookie; the application server holds the secret and signs private and presence subscriptions |
 | [`@csbc-dev/ai-agent`](https://www.npmjs.com/package/@csbc-dev/ai-agent) | B1 | Command-mediating thin Shell over a remote Core |
 | [`@csbc-dev/feature-flags`](https://www.npmjs.com/package/@csbc-dev/feature-flags) | B2 | Observation-only thin Shell over a remote session proxy |
 | [`@csbc-dev/s3-uploader`](https://www.npmjs.com/package/@csbc-dev/s3-uploader) | C | Browser-anchored data-plane executor (direct multipart upload to S3) |
