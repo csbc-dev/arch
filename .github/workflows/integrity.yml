@@ -4,7 +4,7 @@ name: integrity
 # implementations (ROADMAP P2-1) and that each implementation declares the
 # protocol (declaration-level conformance, P2-2 lite).
 #
-# This check is cross-repo: arch/ is documentation-only, and the eight
+# This check is cross-repo: arch/ is documentation-only, and the nine
 # implementations live in sibling repositories. The script resolves siblings as
 # ../<name> relative to arch/. When they are not present it reports "no siblings
 # found" and exits 0 — it cannot verify what is not checked out. The
@@ -46,6 +46,9 @@ jobs:
       # - name: Check out lambda
       #   uses: actions/checkout@v4
       #   with: { repository: csbc-dev/lambda, path: lambda }
+      # - name: Check out pusher-channel
+      #   uses: actions/checkout@v4
+      #   with: { repository: csbc-dev/pusher-channel, path: pusher-channel }
       # - name: Check out s3-uploader
       #   uses: actions/checkout@v4
       #   with: { repository: csbc-dev/s3-uploader, path: s3-uploader }

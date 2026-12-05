@@ -9,9 +9,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `README.md` — the canonical architecture document (English). Every other artifact exists to keep it truthful.
 - `ROADMAP.md` — strategic positioning and the P0/P1/P2 improvement plan, with dated status blockquotes.
 - `docs/third-party-async-candidates.md` — candidate analysis for future reference implementations (Japanese).
-- `scripts/check-integrity.mjs` — a zero-dependency Node script that checks the README against the eight sibling implementation repos.
+- `scripts/check-integrity.mjs` — a zero-dependency Node script that checks the README against the nine sibling implementation repos.
 
-The eight reference implementations (`ai-agent`, `ami-voice`, `auth0`, `feature-flags`, `lambda`, `s3-uploader`, `stripe`, `webauthn`) are **separate git repositories** that sit next to this one as `../<name>`. The upstream protocol (`wc-bindable-protocol`) is an external repository and is not vendored here.
+The nine reference implementations (`ai-agent`, `ami-voice`, `auth0`, `feature-flags`, `lambda`, `pusher-channel`, `s3-uploader`, `stripe`, `webauthn`) are **separate git repositories** that sit next to this one as `../<name>`. The upstream protocol (`wc-bindable-protocol`) is an external repository and is not vendored here.
 
 ## Commands
 
