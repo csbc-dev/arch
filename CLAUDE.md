@@ -30,7 +30,7 @@ A meaningful run requires the sibling repos to be checked out next to `arch/`. I
 
 `check-integrity.mjs` parses README prose, so some text in the README is load-bearing.
 
-- **Check 1 (version note):** the script finds the paragraph that begins with `Honest note on versions` and reads until the first blank line. For every sibling that depends on `@wc-bindable/core`, the literal range string from its `package.json` (for example `^0.7.0`) must appear in that paragraph. For every sibling without the dependency, its name and `do not depend` must appear in the same sentence (regex `name[^.]*do not depend`). Keep the note as a single blockquote paragraph and keep that wording, or update the script along with it.
+- **Check 1 (version note):** the script finds the paragraph that begins with `Honest note on versions` and reads until the first blank line. For every sibling that depends on `@wc-bindable/core`, the literal range string from its `package.json` (for example `^0.7.0`) must appear in that paragraph, followed by the package's name in the same sentence (regex `range[^.]*name`). The range appearing elsewhere is not enough: the note also quotes pusher-channel's development range. For every sibling without the dependency, its name and `do not depend` must appear in the same sentence (regex `name[^.]*do not depend`). Keep the note as a single blockquote paragraph and keep that wording, or update the script along with it.
 - **Check 2 (declaration conformance):** every sibling that depends on the core must contain `protocol: "wc-bindable"` and `version: 1` somewhere under `src/`. This is intentionally *declaration-level only*. Full L1/L2/L3 wire-vector conformance is deferred (ROADMAP P2-2) because the upstream `CONFORMANCE.md` vectors are not vendored. Do not add a check that pretends to cover it.
 - The package list is hard-coded (`PACKAGES`). **Adding a reference implementation** means updating, together:
   - `PACKAGES`
@@ -38,7 +38,7 @@ A meaningful run requires the sibling repos to be checked out next to `arch/`. I
   - the README version note
   - the commented checkout list in `integrity.yml`
 
-  New implementations should start on `@wc-bindable/core ^0.10.0`, the range every existing implementation converged on, so a version spread does not reappear (candidates doc §4).
+  New implementations should start on `@wc-bindable/core ^0.14.0`, the range every existing implementation is on, so a version spread does not reappear (candidates doc §4).
 
 ## Editing rules for the documents
 
